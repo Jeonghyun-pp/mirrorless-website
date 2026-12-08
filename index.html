@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirrorless</title>
+<meta name="claude:search" content="A cinematic website for an AI studio that makes finished vertical 9:16 video ads for K-beauty brands, keeping the real product untouched. Visitors land on a fashion-shoot film that flashes and develops from black and white into colour, with a runway-style running order of looks, scroll through scenes that change around a locked product slot, browse a strip of vertical reels, read the studio's rules and FAQs. A black and white site where only the footage inside the frame is in colour, with a Bodoni serif, like a fashion-house beauty campaign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE occasion: a luxury beauty campaign, hushed and exact; loud only in the hero
+   IDEA a fashion show and its campaign shoot, where the product is the one thing never re-made
+   PICTURE a full-bleed editorial shoot (gown, haze, photographers) opening on a camera flash and developing into colour; looks listed like a show running order: inside graded colour, outside the dim raw take, a locked product slot in the frame
+   COLOUR the site is black and white; only the work (inside the viewfinder, the scenes, the reels) carries colour
+   TYPE Bodoni Moda (optical size) for display + Geist for text, Pretendard for Korean
+   LAYOUT full-bleed film, headline and copy bottom-left, running order bottom-right; phone: headline, copy, buttons over the film */
+:root{--ink:#0a0a0a;--ink2:#141414;--porc:#f3f3f1;--porc2:#e6e6e3;--mute:#979794;--rouge:#f3f3f1;--line:rgba(243,243,241,.14);--lineD:rgba(10,10,10,.14);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--porc);font:16px/1.6 Geist,"Pretendard Variable",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video,svg{max-width:100%;display:block}
+.d{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:500;font-optical-sizing:auto;letter-spacing:-.015em;line-height:.98;margin:0;text-wrap:balance}
+.g{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1440px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid rgba(243,243,241,.4);background:transparent;color:inherit;font:500 15px/1 Geist,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--porc);color:var(--ink);border-color:var(--porc)}
+.btn.r{background:var(--porc);border-color:var(--porc);color:var(--ink)}
+.btn.r:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.k{background:var(--ink);border-color:var(--ink);color:var(--porc)}
+.btn.k:hover{background:#fff;color:var(--ink);border-color:#fff}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.light{background:var(--porc);color:var(--ink)}
+.light .btn{border-color:rgba(10,10,10,.3)}
+.light .btn:hover{background:var(--ink);color:var(--porc);border-color:var(--ink)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:30px;padding-top:18px;padding-bottom:18px;color:var(--porc);transition:color .3s}
+.top::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(to bottom,rgba(10,10,10,.8),rgba(10,10,10,0));opacity:0;transition:opacity .35s;pointer-events:none}
+.top.sc::before{opacity:1}
+.top.lt{color:var(--ink)}
+.top.lt::before{background:linear-gradient(to bottom,rgba(243,243,241,.94),rgba(243,243,241,0))}
+.logo{margin-right:auto;text-decoration:none;font:600 21px/1 "Bodoni Moda",serif;letter-spacing:.06em}
+.top nav{display:flex;gap:26px;font-size:14px}
+.top nav a{text-decoration:none;opacity:.78}
+.top nav a:hover{opacity:1}
+.pill{border:1px solid currentColor;border-radius:999px;padding:9px 16px;font-size:14px;text-decoration:none;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#000}
+#hv{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:62% 42%;filter:grayscale(1) brightness(.85);transition:filter 2.6s cubic-bezier(.2,.7,.2,1) .4s;will-change:transform}
+.hero.on #hv{filter:grayscale(0) brightness(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.88),rgba(10,10,10,.1) 58%,rgba(10,10,10,.38));pointer-events:none}
+.flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.hero.on .flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{opacity:0}5%{opacity:.9}100%{opacity:0}}
+.hero-in{position:absolute;z-index:3;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:48px;align-items:end;padding-bottom:clamp(32px,6vh,64px);will-change:transform}
+.hero h1{font-size:clamp(56px,7.2vw,134px);font-weight:500}
+.hero h1 span{display:block}
+.hero .lede{margin:22px 0 8px;max-width:470px;color:rgba(243,243,241,.86)}
+.hero .ko{font-family:"Pretendard Variable",sans-serif;font-size:15px;color:var(--mute);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.order{font-size:14px}
+.order b{display:block;font-weight:500;font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.order a{display:flex;gap:16px;align-items:baseline;min-height:44px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:rgba(243,243,241,.84);transition:color .2s,padding-left .3s}
+.order a:hover{color:#fff;padding-left:6px}
+.order a span{font:italic 500 15px/1 "Bodoni Moda",serif;color:var(--mute);min-width:3.6em}
+
+/* statement */
+.state{padding-top:clamp(96px,15vh,170px);padding-bottom:clamp(96px,15vh,170px)}
+.state .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,6vw,96px);align-items:center}
+.set{margin:0}
+.set .box{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#cfcfcc}
+.set video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.set .x{position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(10,10,10,.9) 50%,transparent calc(50% + 1px))}
+.set figcaption{margin-top:14px;font-size:14px;color:#6a6a67;max-width:420px}
+.say{margin:0;font:500 clamp(24px,2.45vw,38px)/1.34 Geist,"Pretendard Variable",sans-serif;letter-spacing:-.015em;text-wrap:pretty}
+.say .w{color:rgba(10,10,10,.34);transition:color .35s}
+.say .w.on{color:var(--ink)}
+
+/* locked product */
+.lock{position:relative;height:440vh}
+.lk{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,110px);align-items:center;max-width:1440px;margin:0 auto}
+.lk h2{font-size:clamp(42px,5.2vw,92px)}
+.lk .lead{color:rgba(243,243,241,.78);max-width:460px;margin:22px 0 34px}
+.scenes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:460px}
+.scenes li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:rgba(243,243,241,.38);transition:color .3s}
+.scenes li small{font-size:13px}
+.scenes li.on{color:var(--porc)}
+.scenes li.on small{color:var(--porc)}
+.fr{position:relative;height:min(82svh,780px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1a1a1a;box-shadow:0 0 0 1px var(--line)}
+.fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.fr video.on{opacity:1}
+.fr .tag{position:absolute;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;font-size:12px;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.fr .slot{z-index:2;bottom:7%;width:46%}
+.fr .slot .h{font-size:10px;opacity:.8;font-variant-numeric:tabular-nums}
+.fr .same{position:absolute;z-index:2;left:50%;bottom:calc(7% - 16px);transform:translateX(-50%);background:var(--porc);color:var(--ink);font-size:11px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+
+/* reels */
+.reels{padding-top:clamp(96px,14vh,160px)}
+.rh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:clamp(28px,5vh,56px)}
+.rh h2,.pr h2,.proc h2,.faq h2{font-size:clamp(40px,5vw,84px)}
+.rh p{margin:0;color:var(--mute);max-width:440px}
+.rail{position:relative}
+.rs{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.track{display:flex;gap:clamp(18px,2.4vw,36px);align-items:flex-start;will-change:transform}
+.reel{flex:none;width:calc(min(64svh,620px)*9/16);margin:0}
+.reel .v{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1a1a1a}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.reel:hover video{transform:scale(1.04)}
+.reel .v .ai{position:absolute;left:10px;bottom:10px;font-size:11px;background:rgba(10,10,10,.6);border-radius:999px;padding:4px 9px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.reel h3{font-size:28px;margin:18px 0 6px}
+.reel p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+.reel.end{width:min(460px,80vw);align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:0 clamp(8px,2vw,32px)}
+.reel.end h3{font-size:clamp(36px,3.4vw,56px);margin:0}
+.reel.end p{font-size:16px;color:rgba(243,243,241,.78)}
+.prog{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--mute)}
+.prog .bar{flex:1;height:1px;background:var(--line);position:relative}
+.prog .bar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--rouge)}
+.prog span{min-width:12em;text-align:right;white-space:nowrap}
+.nav2{display:none;gap:10px;margin-top:18px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--porc);display:grid;place-items:center;cursor:pointer}
+.nav2 svg{width:18px;height:18px}
+
+/* principles */
+.pr{padding-top:clamp(96px,14vh,160px);padding-bottom:clamp(96px,14vh,160px)}
+.pr .hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(40px,7vh,72px)}
+.pr .hd p{margin:0;color:#5c5c59;max-width:440px}
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--lineD)}
+.rules li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,3.4vh,34px) 0;border-bottom:1px solid var(--lineD)}
+.rules svg{width:28px;height:28px;color:var(--ink);transform:translateY(4px)}
+.rules h3{font-size:clamp(28px,3vw,46px)}
+.rules p{margin:0;color:#4b4b48;max-width:520px}
+
+/* process */
+.proc{padding-top:clamp(96px,14vh,160px);padding-bottom:clamp(96px,14vh,160px)}
+.ph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(56px,9vh,96px)}
+.ph p{margin:0;color:var(--mute);max-width:440px}
+.line{position:relative}
+.rule{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.rule b{position:absolute;left:0;top:0;height:2px;width:0;background:var(--porc)}
+.rule i{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--rouge);box-shadow:0 0 0 6px rgba(243,243,241,.16)}
+.line ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.line li{padding-top:44px;position:relative}
+.line li::before{content:"";position:absolute;top:4px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid rgba(243,243,241,.35);transition:background .3s,border-color .3s}
+.line li.on::before{background:var(--porc);border-color:var(--porc)}
+.line h3{font-size:clamp(30px,2.6vw,42px);margin-bottom:12px;transition:color .3s}
+.line li:not(.on) h3{color:rgba(243,243,241,.32)}
+.line p{margin:0;font-size:15px;color:rgba(243,243,241,.7)}
+
+/* faq */
+.faq{padding-top:clamp(96px,14vh,160px);padding-bottom:clamp(96px,14vh,160px)}
+.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(40px,6vw,96px)}
+.faq .lead p{color:#5c5c59;margin:22px 0 28px;max-width:380px}
+details{border-top:1px solid var(--lineD)}
+details:last-child{border-bottom:1px solid var(--lineD)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;padding:14px 0;font-size:clamp(17px,1.5vw,20px);font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:18px;height:18px;transition:transform .3s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{margin:0 0 24px;color:#4b4b48;max-width:620px}
+
+/* close */
+.close{position:relative;height:96svh;min-height:600px;overflow:hidden;background:#ededeb;color:var(--ink)}
+.close video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.close::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.72),rgba(10,10,10,.35) 45%,rgba(10,10,10,0) 70%);pointer-events:none}
+.close-in{z-index:1}
+.close-in{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-bottom:clamp(32px,7vh,72px)}
+.close h2{font-size:clamp(48px,7vw,128px);max-width:10ch;color:var(--porc)}
+.mail{display:grid;gap:12px;justify-items:start;background:rgba(243,243,241,.94);border-radius:16px;padding:20px 22px;max-width:340px}
+.mail b{font:500 20px/1.2 Geist,sans-serif}
+.mail small{font-size:13px;color:#6a6a67}
+.mail .row{display:flex;flex-wrap:wrap;gap:8px}
+.mail .btn{min-height:44px;padding:0 18px;font-size:14px;border-color:rgba(10,10,10,.3)}
+.mail .btn:hover{background:var(--ink);color:var(--porc)}
+
+/* footer */
+footer{background:var(--ink);padding-top:clamp(56px,9vh,96px);padding-bottom:28px;overflow:hidden}
+.mark{display:flex;justify-content:space-between;font:500 13.4vw/.9 "Bodoni Moda",serif;letter-spacing:-.02em;white-space:nowrap;user-select:none;-webkit-box-reflect:below -.06em linear-gradient(transparent 58%,rgba(255,255,255,.16));margin-bottom:.32em}
+.mark span{transition:font-variation-settings .35s ease-out,font-weight .35s}
+.frow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.frow p{margin:0;max-width:380px}
+.frow ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.frow a{text-decoration:none;color:var(--porc)}
+.frow a:hover{text-decoration:underline}
+.fine{margin-top:28px;font-size:13px;color:#6d6d6a;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:899px){
+ .rs{position:static;height:auto;display:block}
+ .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+ .track::-webkit-scrollbar{display:none}
+ .reel{width:min(66vw,320px);scroll-snap-align:start}
+ .reel.end{width:min(80vw,360px)}
+ .prog{display:none}.nav2{display:flex}
+ .line ol{grid-template-columns:minmax(0,1fr);gap:36px}
+ .rule{top:0;bottom:0;left:5px;right:auto;width:2px;height:auto}
+ .rule b{width:2px;height:0}
+ .rule i{left:50%;top:0}
+ .line li{padding:0 0 0 40px}
+ .line li::before{top:10px}
+ .state .in,.rh,.pr .hd,.ph,.faq .in{grid-template-columns:minmax(0,1fr)}
+ .lk{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;gap:18px;padding-top:76px;padding-bottom:20px}
+ .lk .txt{order:2;width:100%}
+ .lk h2{font-size:clamp(30px,8vw,46px);text-align:center}
+ .lk .lead{display:none}
+ .scenes{display:none}
+ .fr{height:min(62svh,600px)}
+ .rules li{grid-template-columns:36px minmax(0,1fr)}
+ .rules li p{grid-column:2}
+}
+@media (max-width:720px){
+ .top nav{display:none}
+ .hero-in{grid-template-columns:minmax(0,1fr)}
+ .order{display:none}
+ .hero h1{font-size:clamp(40px,11vw,64px)}
+ .hero{min-height:760px}
+ .hero .lede{font-size:15px;margin-top:16px}
+ .hero::after{background:linear-gradient(to top,rgba(10,10,10,.94),rgba(10,10,10,.55) 45%,rgba(10,10,10,.05) 75%,rgba(10,10,10,.35))}
+ .close-in{grid-template-columns:minmax(0,1fr)}
+ .frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .frow p{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+ .lock{height:auto}.lk{position:relative;height:auto;padding-top:96px;padding-bottom:96px}
+ .say .w{color:var(--ink)}
+ .hero.on .flash{animation:none}
+ #hv{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top g">
+ <a class="logo" href="#top" aria-label="Mirrorless, back to top">MIRRORLESS</a>
+ <nav aria-label="Sections"><a href="#reels">Reels</a><a href="#rules">Rules</a><a href="#process">Process</a><a href="#faq">FAQ</a></nav>
+ <a class="pill" href="#contact">Start a brief</a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="Introduction">
+ <video id="hv" src="v/hero.mp4" poster="v/hero.jpg" muted loop playsinline autoplay preload="auto"></video>
+ <i class="flash" aria-hidden="true"></i>
+ <div class="hero-in g" id="hin">
+  <div>
+   <h1 class="d"><span>Campaign looks,</span><span>without the shoot.</span></h1>
+   <p class="lede">Mirrorless makes finished 9:16 ads for K-beauty brands. We direct the scene, light and motion with AI. Your product, label and copy stay exactly as you supplied them.</p>
+   <p class="ko">촬영 없이 완성되는 뷰티 광고. 제품만은, 원본 그대로.</p>
+   <div class="btns"><a class="btn r" href="#contact">Start a brief</a><a class="btn" href="#reels">Watch the reels</a></div>
+  </div>
+  <nav class="order" aria-label="Running order"><b>Running order</b><a href="#reels"><span>Look 1</span>Launch teaser</a><a href="#reels"><span>Look 2</span>Colour story</a><a href="#reels"><span>Look 3</span>Routine film</a><a href="#reels"><span>Look 4</span>Backstage</a><a href="#reels"><span>Look 5</span>After dark</a></nav>
+ </div>
+</section>
+
+<section class="state light g" aria-label="What we do">
+ <div class="in">
+  <figure class="set">
+   <div class="box"><video src="v/set.mp4" poster="v/set.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><i class="x" aria-hidden="true"></i></div>
+   <figcaption>The usual way: a studio, lights, a crew and a day of setup for one product. Then again next season.</figcaption>
+  </figure>
+  <p class="say" id="say">Mirrorless replaces the shoot, not the product. Scene, light and motion are directed with AI. Your packshots, label and approved copy are composited untouched, and what you approve is a finished master, ready to post.</p>
+ </div>
+</section>
+
+<section class="lock g" id="lock" aria-label="The product is real">
+ <div class="lk">
+  <div class="txt">
+   <h2 class="d">The product is real. Everything else is directed.</h2>
+   <p class="lead">Scroll to change the scene. The product layer does not move, does not regenerate and does not drift. It is your registered master file, checked by hash in every frame we deliver.</p>
+   <ol class="scenes" id="scenes"></ol>
+  </div>
+  <div class="fr" id="fr">
+   <div class="tag"><span id="sn">Scene · Pearl and silk</span><span>9:16</span></div>
+   <video src="v/s_pearl.mp4" poster="v/s_pearl.jpg" muted loop playsinline preload="none" class="on"></video>
+   <video src="v/s_water.mp4" poster="v/s_water.jpg" muted loop playsinline preload="none"></video>
+   <video src="v/s_petal.mp4" poster="v/s_petal.jpg" muted loop playsinline preload="none"></video>
+   <video src="v/s_dew.mp4" poster="v/s_dew.jpg" muted loop playsinline preload="none"></video>
+   <video src="v/s_blossom.mp4" poster="v/s_blossom.jpg" muted loop playsinline preload="none"></video>
+   <div class="slot"><svg viewBox="0 0 40 80" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="15" y="2" width="10" height="13" rx="3"/><path d="M13 15h14v6H13zM9 27c0-3 2-6 5-6h12c3 0 5 3 5 6v45c0 3-2 6-5 6H14c-3 0-5-3-5-6z"/><path d="M14 44h12M14 50h9" stroke-dasharray="2 2"/></svg><span>Product master</span><span class="h">sha256 7f3a…d40e</span></div>
+   <span class="same">Identical in every scene</span>
+  </div>
+ </div>
+</section>
+
+<section class="reels" id="reels" aria-label="Reels">
+ <div class="rh g in">
+  <h2 class="d">Five kinds of reel, one locked product.</h2>
+  <p>Each format is built for the vertical feed and delivered as a finished master. Footage here is placeholder stock, standing in for client work.</p>
+ </div>
+ <div class="rail" id="rail">
+  <div class="rs">
+   <div class="track g" id="track">
+    <figure class="reel" data-n="Launch teaser"><div class="v"><video src="v/r_launch.mp4" poster="v/r_launch.jpg" muted loop playsinline preload="none" data-auto></video><span class="ai">Disclosure label · sample</span></div><h3 class="d">Launch teaser</h3><p>Anticipation before the drop: dark, close, one gesture and the product.</p></figure>
+    <figure class="reel" data-n="Colour story"><div class="v"><video src="v/r_color.mp4" poster="v/r_color.jpg" muted loop playsinline preload="none" data-auto></video><span class="ai">Disclosure label · sample</span></div><h3 class="d">Colour story</h3><p>Shade, finish and texture, staged around the real product in each season's palette.</p></figure>
+    <figure class="reel" data-n="Routine film"><div class="v"><video src="v/r_routine.mp4" poster="v/r_routine.jpg" muted loop playsinline preload="none" data-auto></video><span class="ai">Disclosure label · sample</span></div><h3 class="d">Routine film</h3><p>How it is used, step by step. The ritual is shown; results never are.</p></figure>
+    <figure class="reel" data-n="Backstage"><div class="v"><video src="v/r_texture.mp4" poster="v/r_texture.jpg" muted loop playsinline preload="none" data-auto></video><span class="ai">Disclosure label · sample</span></div><h3 class="d">Backstage</h3><p>The mirror, the brush, the last touch before the lights. Mood for the formula, without a single claim.</p></figure>
+    <figure class="reel" data-n="After dark"><div class="v"><video src="v/r_ingredient.mp4" poster="v/r_ingredient.jpg" muted loop playsinline preload="none" data-auto></video><span class="ai">Disclosure label · sample</span></div><h3 class="d">After dark</h3><p>Strobe, neon and shadow for launches that belong to the night, not to the lab.</p></figure>
+    <div class="reel end" data-n="Finished masters"><h3 class="d">Finished, not drafted.</h3><p>Every reel ships graded, captioned, disclosed and sized for its placement. Nothing to fix in-house.</p><a class="btn r" href="#contact">Start a brief</a></div>
+   </div>
+   <div class="prog g" aria-hidden="true"><div class="bar"><i id="pb"></i></div><span id="pn">Launch teaser</span></div>
+   <div class="nav2 g"><button type="button" id="prev" aria-label="Previous reel"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" id="next" aria-label="Next reel"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m7 3 6 6-6 6"/></svg></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="pr light g" id="rules" aria-label="Rules">
+ <div class="in">
+  <div class="hd"><h2 class="d">What we will never make.</h2><p>These are built into the pipeline as checks, not left to taste. They are also why a brand's review team can say yes quickly.</p></div>
+  <ul class="rules" id="rl"></ul>
+ </div>
+</section>
+
+<section class="proc g" id="process" aria-label="Process">
+ <div class="in">
+  <div class="ph"><h2 class="d">From brief to master.</h2><p>One pipeline for every reel, with a person signing off before anything leaves the studio.</p></div>
+  <div class="line" id="line">
+   <div class="rule"><b id="rb"></b><i id="tok"></i></div>
+   <ol>
+    <li><h3 class="d">Brief</h3><p>Product, launch moment, channels and the feeling you want. One page is enough.</p></li>
+    <li><h3 class="d">Register</h3><p>Your packshots, label and approved copy become locked master assets, each with its hash.</p></li>
+    <li><h3 class="d">Direct</h3><p>A shot list first, then scene, light and motion directed with AI around the locked product.</p></li>
+    <li><h3 class="d">Review</h3><p>Automated checks and a human eye: product integrity, claims, disclosure and platform specs.</p></li>
+    <li><h3 class="d">Deliver</h3><p>A finished 9:16 master, captioned and disclosed, ready to post.</p></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="faq light g" id="faq" aria-label="Questions">
+ <div class="in">
+  <div class="lead"><h2 class="d">Questions brands ask first.</h2><p>Have one that is not here? Send it with your brief and you will get a straight answer.</p><a class="btn" href="#contact">Ask us</a></div>
+  <div id="qs"></div>
+ </div>
+</section>
+
+<section class="close" id="contact" aria-label="Start a brief">
+ <video src="v/close.mp4" poster="v/close.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
+ <div class="close-in g">
+  <h2 class="d">Your next launch doesn't need a set.</h2>
+  <div class="mail">
+   <small>Send a brief to</small>
+   <b id="addr">hello@mirrorless.studio</b>
+   <div class="row"><button class="btn" type="button" id="copy">Copy address</button></div>
+   <small>Sample address for this draft.</small>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="g">
+ <div class="mark" id="mark" aria-label="Mirrorless"></div>
+ <div class="frow">
+  <p>Mirrorless is an AI production studio for K-beauty brands. Finished 9:16 ads, product untouched, AI use always disclosed.</p>
+  <ul><li><a href="#reels">Reels</a></li><li><a href="#rules">Rules</a></li><li><a href="#process">Process</a></li></ul>
+  <ul><li><a href="#faq">FAQ</a></li><li><a href="#contact">Start a brief</a></li></ul>
+ </div>
+ <div class="fine"><span>© 2026 Mirrorless</span><span>Draft: footage is Mixkit stock standing in for client work; the product slot and hash are illustrative.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* content */
+const SCENES=[['Gold and skin','Soft key'],['Red veil','Hard light'],['Colour gel','Split light'],['Neon','Violet wash'],['Ice light','Cool wash']];
+$('#scenes').innerHTML=SCENES.map(([n,l],i)=>`<li${i?'':' class="on"'}><span>${esc(n)}</span><small>${esc(l)}</small></li>`).join('');
+const NO='<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="14" cy="14" r="11.5"/><path d="M6 22 22 6"/></svg>';
+const RULES=[
+ ['AI never draws your product.','Product, label and copy pixels come only from your registered, hash-verified master files. If a frame would need them generated, the frame is cut.'],
+ ['No before-and-after.','We do not generate efficacy or before-and-after depictions. We show texture, ritual, mood and the product itself.'],
+ ['No virtual experts.','No AI doctors, pharmacists, professors or other expert personas, in any role or costume.'],
+ ['Always disclosed.','Every deliverable carries an AI and virtual-person disclosure. It is part of the master, not an afterthought.'],
+ ['Your files stay yours.','Client assets go only to providers we have reviewed, whose terms exclude training on your inputs.']
+];
+$('#rl').innerHTML=RULES.map(([h,p])=>`<li>${NO}<h3 class="d">${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+const QA=[
+ ['Will AI change how my product looks?','No. Product, label and copy are composited from your own master files, and every delivered frame is checked against their hash.'],
+ ['Can you show results or a before-and-after?','No. We do not depict efficacy. We show how a product looks, feels and is used, never what it does to skin.'],
+ ['Can a dermatologist or expert appear?','Not a virtual one. We never generate expert personas. If you have a real expert with consent and approved copy, talk to us.'],
+ ['Which formats do you deliver?','Vertical 9:16 masters for Reels, Shorts and TikTok, with cutdowns for other placements on request.'],
+ ['Is the AI use disclosed?','Yes, on every deliverable, as part of the finished master.'],
+ ['What do you need from us?','Product packshots or master files, approved copy and claims, and a short brief. We handle the rest.'],
+ ['Where does our data go?','Only to providers we have reviewed, whose terms exclude training on your inputs. Nothing else receives client files.']
+];
+const plus='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v14M2 9h14"/></svg>';
+$('#qs').innerHTML=QA.map(([q,a],i)=>`<details${i?'':' open'}><summary>${esc(q)}${plus}</summary><p>${esc(a)}</p></details>`).join('');
+
+/* wordmark */
+const mark=$('#mark');
+mark.innerHTML=[...'MIRRORLESS'].map(c=>`<span>${c}</span>`).join('');
+const letters=[...mark.children];
+if(!RM){
+ const ft=mark.parentElement;
+ ft.addEventListener('pointermove',e=>{for(const s of letters){const r=s.getBoundingClientRect();const k=1-clamp(Math.abs(e.clientX-(r.left+r.width/2))/(innerWidth*.2));s.style.fontWeight=Math.round(400+500*k);}});
+ ft.addEventListener('pointerleave',()=>letters.forEach(s=>s.style.fontWeight=''));
+}
+
+/* copy address */
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#addr').textContent);b.textContent='Copied';}catch(_){b.textContent='Select and copy';}setTimeout(()=>b.textContent='Copy address',2200);});
+
+/* statement words */
+const say=$('#say');
+say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>`<span class="w">${esc(w)}</span> `).join('');
+const words=[...say.querySelectorAll('.w')];
+
+/* videos play only while visible */
+const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!RM){const p=v.play();if(p)p.catch(()=>{});}else v.pause();}},{rootMargin:'200px 0px'});
+$$('video[data-auto]').forEach(v=>vio.observe(v));
+
+/* hero */
+const hero=$('#top'),hv=$('#hv'),hin=$('#hin');
+let heroVis=true;
+const on=()=>hero.classList.add('on');
+if(RM){hv.removeAttribute('autoplay');hv.pause();on();}
+else{if(hv.readyState>=2)on();else hv.addEventListener('loadeddata',on,{once:true});setTimeout(on,2500);const p=hv.play();if(p)p.catch(()=>{});}
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;if(heroVis&&!RM){const p=hv.play();if(p)p.catch(()=>{});}else hv.pause();}).observe(hero);
+
+/* locked product scenes */
+const lock=$('#lock'),fr=$('#fr'),svids=[...fr.querySelectorAll('video')],sli=$$('#scenes li'),sn=$('#sn');
+let sIdx=-1;
+function setScene(i){if(i===sIdx)return;sIdx=i;svids.forEach((v,k)=>{v.classList.toggle('on',k===i);if(k===i&&!RM){const p=v.play();if(p)p.catch(()=>{});}else v.pause();});sli.forEach((l,k)=>l.classList.toggle('on',k===i));sn.textContent='Scene · '+SCENES[i][0];}
+
+/* reels rail */
+const rail=$('#rail'),track=$('#track'),reels=$$('.reel'),pb=$('#pb'),pn=$('#pn');
+const wide=()=>innerWidth>=900&&!RM;
+function railSize(){rail.style.height=wide()?(track.scrollWidth-innerWidth+innerHeight)+'px':'';}
+addEventListener('resize',railSize);addEventListener('load',railSize);railSize();
+function step(d){const w=reels[0].getBoundingClientRect().width+24;track.scrollBy({left:d*w,behavior:RM?'auto':'smooth'});}
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});track.tabIndex=0;
+
+const top=$('.top'),lights=$$('.light'),line=$('#line'),tok=$('#tok'),rb=$('#rb'),steps=$$('.line li');
+const t0=performance.now();let lastName='';
+function frame(now){
+ const vh=innerHeight,vw=innerWidth;
+ /* header */
+ top.classList.toggle('lt',lights.some(s=>{const r=s.getBoundingClientRect();return r.top<=40&&r.bottom>=40;}));
+ top.classList.toggle('sc',scrollY>vh*.6);
+ /* hero */
+ if(heroVis&&!RM){const y=scrollY,p=clamp(y/hero.offsetHeight);hv.style.transform=`translateY(${y*.35}px) scale(${1+p*.06})`;hin.style.transform=`translateY(${y*.12}px)`;hin.style.opacity=1-clamp(p*1.5);}
+ /* statement */
+ const sr=say.getBoundingClientRect();
+ if(sr.top<vh&&sr.bottom>0){const p=RM?1:clamp((vh*.85-sr.top)/(sr.height+vh*.25));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));}
+ /* locked scenes */
+ const lr=lock.getBoundingClientRect();
+ if(lr.top<vh&&lr.bottom>0){const p=RM?0:clamp(-lr.top/(lr.height-vh));setScene(Math.min(SCENES.length-1,Math.floor(p*SCENES.length)));}
+ else if(sIdx>=0){svids.forEach(v=>v.pause());sIdx=-1;}
+ /* rail */
+ if(wide()){
+  const r=rail.getBoundingClientRect();
+  if(r.top<vh&&r.bottom>0){
+   const span=track.scrollWidth-vw,p=clamp(-r.top/(r.height-vh));
+   track.style.transform=`translateX(${-p*span}px)`;pb.style.width=(p*100)+'%';
+   const nm=reels[Math.min(reels.length-1,Math.round(p*(reels.length-1)))].dataset.n;if(nm!==lastName){pn.textContent=nm;lastName=nm;}
+  }
+ }
+ /* process */
+ const pr=line.getBoundingClientRect();
+ if(pr.top<vh&&pr.bottom>0){
+  const p=RM?1:clamp((vh*.78-pr.top)/(vh*.5));
+  if(vw>=900){tok.style.left=(p*100)+'%';tok.style.top='50%';rb.style.width=(p*100)+'%';rb.style.height='';}
+  else{tok.style.top=(p*100)+'%';tok.style.left='50%';rb.style.height=(p*100)+'%';rb.style.width='';}
+  steps.forEach((s,i)=>s.classList.toggle('on',p>=i/(steps.length-1)-.04));
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
